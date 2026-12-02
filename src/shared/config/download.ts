@@ -54,33 +54,35 @@ export function isLocalDownload(): boolean {
  * Android download configuration. Same rules as Windows: nothing is offered until a
  * real, verified build exists.
  *
- * Local APK:     public/downloads/ReactionPaper.apk
- * Google Play:   set `playStoreUrl` to the real store listing (it wins over the APK).
+ * GitHub Release: set `githubReleaseUrl` to the APK asset URL (the APK is too large for git).
+ * Local APK:       public/downloads/FaceSmash-v1.0.0.apk (git-ignored; dev only)
+ * Google Play:     set `playStoreUrl` to the real store listing (it wins over both).
  */
 export const ANDROID_CONFIG = {
-  apkUrl: '/downloads/ReactionPaper.apk',
+  apkUrl: '/downloads/FaceSmash-v1.0.0.apk',
+  githubReleaseUrl: null as string | null,
   playStoreUrl: null as string | null,
-  fileName: 'ReactionPaper.apk',
+  fileName: 'FaceSmash-v1.0.0.apk',
   platform: 'Android',
   /** e.g. 'Android 10 or later' — only once tested */
   minimumOs: null as string | null,
-  version: null as string | null,
+  version: '1.0.0' as string | null,
   fileSize: null as string | null,
   sha256: null as string | null,
   available: true,
 }
 
 export function getAndroidHref(): string {
-  return ANDROID_CONFIG.playStoreUrl ?? ANDROID_CONFIG.apkUrl
+  return ANDROID_CONFIG.playStoreUrl ?? ANDROID_CONFIG.githubReleaseUrl ?? ANDROID_CONFIG.apkUrl
 }
 
 export function isAndroidReady(): boolean {
   return ANDROID_CONFIG.available && getAndroidHref().length > 0
 }
 
-/** A same-origin APK gets the `download` attribute; a store listing opens directly. */
+/** A same-origin APK gets the `download` attribute; a store listing or release asset opens directly. */
 export function isAndroidLocal(): boolean {
-  return ANDROID_CONFIG.playStoreUrl === null
+  return ANDROID_CONFIG.playStoreUrl === null && ANDROID_CONFIG.githubReleaseUrl === null
 }
 
 export const RELEASE_TYPE_LABEL: Record<ReleaseType, string> = {
