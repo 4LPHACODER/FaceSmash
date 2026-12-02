@@ -27,7 +27,7 @@ Every Windows and Android button reads [`src/shared/config/download.ts`](src/sha
 | Platform | Where it is served from |
 | --- | --- |
 | Windows x64 | `public/downloads/ReactionPaper.exe` in git (`/downloads/ReactionPaper.exe`) |
-| Android 1.0.0 | GitHub Release asset set in `ANDROID_CONFIG.githubReleaseUrl` |
+| Android 2.0.0 | GitHub Release asset set in `ANDROID_CONFIG.githubReleaseUrl` |
 
 The APK is about 122 MiB, which is over GitHub's 100 MB push limit, so `*.apk` is git-ignored. Host it as a GitHub Release asset:
 

@@ -60,15 +60,15 @@ export function isLocalDownload(): boolean {
  */
 export const ANDROID_CONFIG = {
   apkUrl: '/downloads/FaceSmash-v1.0.0.apk',
-  githubReleaseUrl: 'https://github.com/4LPHACODER/FaceSmash/releases/download/v1.0.0/FaceSmash-v1.0.0.apk' as string | null,
+  githubReleaseUrl: 'https://github.com/4LPHACODER/FaceSmash/releases/download/v2.0.0/FaceSmash-v1.0.0.apk' as string | null,
   playStoreUrl: null as string | null,
   fileName: 'FaceSmash-v1.0.0.apk',
   platform: 'Android',
   /** e.g. 'Android 10 or later' — only once tested */
   minimumOs: null as string | null,
-  version: '1.0.0' as string | null,
-  fileSize: null as string | null,
-  sha256: null as string | null,
+  version: '2.0.0' as string | null,
+  fileSize: '122 MB' as string | null,
+  sha256: 'c4016e913469d6fac9bd7cb35c186a7054858e4af5c5b11781da88e3622c6aa5' as string | null,
   available: true,
 }
 
